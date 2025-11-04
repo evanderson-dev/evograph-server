@@ -1,0 +1,710 @@
+/* ==================================================
+   Reset
+================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==================================================
+   Variáveis CSS
+================================================== */
+:root {
+    --primary-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --disabled-color: #ccc;
+    --border-color: #ddd;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --bg-light: #f5f5f5;
+    --bg-white: #fff;
+    --text-dark: #333;
+    --text-darker: #202124;
+    --table-border: #dadce0;
+}
+
+/* ==================================================
+   Base
+================================================== */
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+}
+
+header,
+footer {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    z-index: 10;
+    overflow-x: hidden;
+}
+
+header {
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer {
+    bottom: 0;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 24px;
+    white-space: nowrap;
+}
+
+header .icons {
+    display: flex;
+    gap: 15px;
+}
+
+.menu-toggle {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ==================================================
+   Layout
+================================================== */
+.container {
+    display: flex;
+    flex: 1;
+}
+
+.main-content {
+    flex: 1;
+    padding: 80px 20px 60px; /* espaço para header e footer fixos */
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.active ~ .main-content {
+    margin-left: 250px;
+}
+
+.sidebar.collapsed ~ .main-content {
+    margin-left: 0;
+}
+
+/* ==================================================
+   Título e Tabela
+================================================== */
+.tabela,
+.titulo-secao {
+    background-color: var(--bg-white);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-top: 3px solid #73b4ff;
+    box-shadow: 0 2px 8px var(--shadow-color);
+    width: 100%; /* Garantir 100% da largura */
+}
+
+.titulo-secao p {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+.titulo-secao i {
+    color: #73b4ff;
+    margin-right: 8px;
+}
+
+.tabela-scroll {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.tabela-scroll h4 {
+    font-size: 18px;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* ==================================================
+   Formulário Superior (Link da Planilha e Identificador)
+================================================== */
+.form-container {
+    background-color: var(--bg-white);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 auto 25px;
+    border: 1px solid var(--border-color);
+    max-width: 100%;
+    box-shadow: 0 3px 6px var(--shadow-color);
+    width: 100%; /* Garantir 100% da largura */
+}
+
+.form-container h3 {
+    margin: 0 0 15px;
+    font-size: 20px;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.form-group-importar {
+    display: grid;
+    grid-template-areas: 
+        "link link"
+        "identifier exclude";
+    grid-template-columns: 1fr 1fr; /* Segunda linha: duas colunas de tamanhos iguais */
+    grid-template-rows: auto auto; /* Duas linhas */
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.form-group-importar label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.form-group-importar input,
+.form-group-importar select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: var(--bg-white);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group-importar input:focus,
+.form-group-importar select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.2);
+    outline: none;
+}
+
+.form-group-importar input:focus-visible,
+.form-group-importar select:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Definindo as áreas do grid */
+.grid-area-link {
+    grid-area: link;
+}
+
+.grid-area-identifier {
+    grid-area: identifier;
+}
+
+.grid-area-exclude {
+    grid-area: exclude;
+}
+
+/* Seções com borda */
+.form-section {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: #fafafa;
+}
+
+/* Garantir que a seção Link ocupe toda a largura */
+.form-section-link {
+    width: 100%;
+}
+
+/* Agrupar input e botão Carregar */
+.link-group {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.link-group input {
+    flex: 1; /* Input ocupa todo o espaço disponível */
+}
+
+.link-group .btn-carregar {
+    margin-bottom: 0; /* Alinhar com o input */
+}
+
+/* Agrupar dropdown e botão Excluir */
+.exclude-group {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.exclude-group select {
+    flex: 1;
+}
+
+.exclude-group .btn-excluir {
+    margin-bottom: 0; /* Alinhar com o dropdown */
+}
+
+/* ==================================================
+   Seção de Habilidades BNCC
+================================================== */
+#perguntas-habilidades-section {
+    margin-bottom: 25px;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%; /* Garantir 100% da largura */
+}
+
+.perguntas-habilidades-container {
+    display: block;
+    padding: 15px;
+    background-color: var(--bg-white);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 3px 6px var(--shadow-color);
+    width: 100%; /* Garantir 100% da largura */
+}
+
+.perguntas-habilidades-container h4 {
+    margin: 0 0 15px;
+    font-size: 18px;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+/* Dropdowns globais (Ano e Disciplina) */
+.global-selections {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.global-selections .col-18 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.global-selections label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.global-selections select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: var(--bg-white);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.global-selections select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.2);
+    outline: none;
+}
+
+.global-selections select:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.global-selections select:disabled {
+    background-color: var(--bg-light);
+    cursor: not-allowed;
+}
+
+/* Lista de perguntas */
+.form-group-importar.pergunta-group {
+    display: grid;
+    grid-template-rows: auto auto; /* Linha para pergunta, linha para dropdown */
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.form-group-importar.pergunta-group:hover {
+    background-color: var(--bg-light);
+}
+
+.form-group-importar.pergunta-group:last-child {
+    border-bottom: none;
+}
+
+.form-group-importar.pergunta-group label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.form-group-importar.pergunta-group .pergunta-label {
+    grid-row: 1;
+    grid-column: 1 / -1; /* Ocupa toda a largura */
+}
+
+.form-group-importar.pergunta-group .pergunta-label label {
+    font-size: 16px;
+    color: var(--text-darker);
+    font-weight: bold;
+}
+
+.form-group-importar.pergunta-group .dropdown-group {
+    grid-row: 2;
+    grid-column: 1 / -1;
+}
+
+.form-group-importar.pergunta-group .col-18 {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group-importar.pergunta-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: var(--bg-white);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group-importar.pergunta-group select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.2);
+    outline: none;
+}
+
+.form-group-importar.pergunta-group select:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.form-group-importar.pergunta-group select:disabled {
+    background-color: var(--bg-light);
+    cursor: not-allowed;
+}
+
+/* Remover estilos desnecessários */
+.col-100 {
+    display: none; /* Não usado com a nova estrutura */
+}
+
+/* ==================================================
+   Botões
+================================================== */
+.btn-carregar,
+.btn-importar,
+.btn-excluir {
+    padding: 10px 25px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-carregar {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-excluir {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-importar {
+    background-color: var(--success-color);
+    color: white;
+    width: 100%;
+    max-width: 250px;
+    margin-top: 10px;
+}
+
+.btn-carregar:hover:not(:disabled) {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+.btn-carregar:focus-visible {
+    outline: 2px solid #0056b3;
+    outline-offset: 2px;
+}
+
+.btn-importar:hover:not(:disabled) {
+    background-color: #218838;
+    transform: translateY(-1px);
+}
+
+.btn-importar:focus-visible {
+    outline: 2px solid #218838;
+    outline-offset: 2px;
+}
+
+.btn-excluir:hover:not(:disabled) {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+.btn-excluir:focus-visible {
+    outline: 2px solid #c82333;
+    outline-offset: 2px;
+}
+
+button:disabled,
+.btn-carregar:disabled,
+.btn-importar:disabled,
+.btn-excluir:disabled {
+    background-color: var(--disabled-color);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==================================================
+   Tabela de Dados
+================================================== */
+#dados-planilha-section {
+    margin-top: 25px;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%; /* Garantir 100% da largura */
+}
+
+#tabela-dados {
+    width: 100%;
+    table-layout: auto;
+    font-size: 10px;
+    border-collapse: collapse;
+    color: var(--text-darker);
+    background-color: var(--bg-white);
+    border: 1px solid var(--table-border);
+    box-shadow: 0 3px 6px var(--shadow-color);
+}
+
+#tabela-dados thead th {
+    background-color: #303233;
+    color: white;
+    padding: 10px;
+    border: 1px solid var(--table-border);
+    font-weight: 600;
+    text-align: left;
+}
+
+#tabela-dados tbody td {
+    padding: 10px;
+    border: 1px solid var(--table-border);
+    white-space: normal;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-color: var(--bg-white);
+}
+
+#tabela-dados tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+#tabela-dados tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+/* ==================================================
+   Mensagens
+================================================== */
+.mensagem-sucesso {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.mensagem-erro {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* ==================================================
+   Responsividade
+================================================== */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 15px;
+    }
+
+    .form-container h3 {
+        font-size: 18px;
+    }
+
+    .form-group-importar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .col-70, .col-30, .col-18 {
+        grid-column: span 1;
+        flex-basis: 100% !important;
+    }
+
+    .btn-carregar {
+        width: 100%;
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .perguntas-habilidades-container {
+        padding: 10px;
+    }
+
+    .perguntas-habilidades-container h4 {
+        font-size: 16px;
+    }
+
+    .global-selections {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-group-importar.pergunta-group {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .form-group-importar.pergunta-group .pergunta-label label {
+        font-size: 14px;
+    }
+
+    .form-group-importar.pergunta-group .col-18 label {
+        font-size: 13px;
+    }
+
+    .form-group-importar.pergunta-group select {
+        font-size: 13px;
+        padding: 7px;
+    }
+
+    .form-group .btn-importar {
+        max-width: 100%;
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .tabela-scroll {
+        padding: 0 5px;
+    }
+
+    #dados-planilha-section {
+        margin-top: 20px;
+    }
+
+    #tabela-dados {
+        font-size: 9px;
+    }
+
+    #tabela-dados th,
+    #tabela-dados td {
+        padding: 8px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 320px) {
+    .form-container {
+        padding: 10px;
+    }
+
+    .form-group-importar label {
+        font-size: 12px;
+    }
+
+    .form-group-importar input,
+    .form-group-importar select {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .btn-carregar,
+    .btn-importar {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .perguntas-habilidades-container {
+        padding: 8px;
+    }
+
+    .perguntas-habilidades-container h4 {
+        font-size: 14px;
+    }
+
+    .global-selections {
+        gap: 10px;
+    }
+
+    .global-selections label {
+        font-size: 12px;
+    }
+
+    .global-selections select {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    .form-group-importar.pergunta-group {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .form-group-importar.pergunta-group .pergunta-label label {
+        font-size: 13px;
+    }
+
+    .form-group-importar.pergunta-group .col-18 label {
+        font-size: 12px;
+    }
+
+    .form-group-importar.pergunta-group select {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    #tabela-dados {
+        font-size: 8px;
+    }
+
+    #tabela-dados th,
+    #tabela-dados td {
+        padding: 6px;
+    }
+}
+
+@media (min-width: 769px) {
+    .global-selections {
+        flex-direction: row;
+    }
+}

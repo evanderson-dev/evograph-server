@@ -42,7 +42,11 @@ try {
         INSERT INTO turmas (nome, ano, professor_id)
         VALUES
         ('7º Ano F', 7, 4),
-        ('7º Ano G', 7, 4);
+        ('7º Ano G', 7, 4),
+        ('7º Ano H', 7, 4),
+        ('7º Ano I', 7, 4),
+        ('7º Ano J', 7, 4),
+        ('7º Ano K', 7, 4);
         
         -- Inserir alunos
         INSERT INTO alunos (nome, sobrenome, data_nascimento, matricula, turma_id, email)
